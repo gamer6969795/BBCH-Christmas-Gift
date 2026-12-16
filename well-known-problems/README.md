@@ -22,7 +22,9 @@ transition. Each `.csv` gives the same table as rows: state, read, write, move, 
 The Landau machine follows the *beep state* convention: it quasihalts iff the named beep state is
 visited only finitely often.
 
-These are **compiled** machines, so their sizes are generous upper bounds, not hand-optimised records.
+**Hand-designed small versions** of some of these (and a new Fibonacci-primes machine) are in [`small/`](small/): quasiperfect BB(24,9), Landau BBB(22,8), Fibonacci primes BBB(21,9).
+
+The machines in the table above are **compiled** machines, so their sizes are generous upper bounds, not hand-optimised records.
 No Lean proofs are included yet.
 
 ## How they are built

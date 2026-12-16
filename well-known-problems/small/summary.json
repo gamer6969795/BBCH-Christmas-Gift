@@ -1,0 +1,20 @@
+[
+ [
+  "Quasiperfect numbers",
+  "Halts iff some n has σ(n) = 2n + 1",
+  "BB(24,9)",
+  "quasiperfect"
+ ],
+ [
+  "Landau's 4th problem",
+  "Beep state entered once per prime n²+1; beeps forever iff infinitely many",
+  "BBB(22,8), beep state N",
+  "landau_n2p1"
+ ],
+ [
+  "Fibonacci primes",
+  "Beep state entered once per prime Fibonacci number; beeps forever iff infinitely many",
+  "BBB(21,9), beep state N",
+  "fibonacci_primes"
+ ]
+]
