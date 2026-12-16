@@ -1,0 +1,65 @@
+aliquot
+  IR  start=12: halts, tortoise=9 hare=1  (matches reference)
+  IR  start=25: halts, tortoise=6 hare=6  (matches reference)
+  IR  start=95: halts, tortoise=6 hare=6  (matches reference)
+  IR  start=220: halts, tortoise=220 hare=220  (matches reference)
+  IR  start=6: halts, tortoise=6 hare=6  (matches reference)
+  IR  start=28: halts, tortoise=28 hare=28  (matches reference)
+  IR  start=30: halts, tortoise=259 hare=1  (matches reference)
+  IR  start=10: halts, tortoise=7 hare=1  (matches reference)
+  IR  start=276: still running after 3,000,000 macro steps (t=19628, h=263676)
+  CM  aliquot_12: halted after 44,402 steps
+  TM  aliquot_12: halted after 9,678,982 steps (2143 states, 0.1s)
+three cubes
+  IR  k=3: halts at (N,a,b,c)=(1, 1, 1, 1)  (matches reference)
+  IR  k=6: halts at (N,a,b,c)=(2, 2, 1, 1)  (matches reference)
+  IR  k=29: halts at (N,a,b,c)=(3, 1, 1, 3)  (matches reference)
+  IR  k=9: halts at (N,a,b,c)=(2, 0, 1, 2)  (matches reference)
+  IR  k=2: halts at (N,a,b,c)=(1, 0, 1, 1)  (matches reference)
+  IR  k=7: halts at (N,a,b,c)=(2, 0, 2, 1)  (matches reference)
+  IR  k=35: halts at (N,a,b,c)=(3, 0, 2, 3)  (matches reference)
+  IR  k=10: halts at (N,a,b,c)=(2, 1, 1, 2)  (matches reference)
+  IR  k=16: halts at (N,a,b,c)=(2, 0, 2, 2)  (matches reference)
+  IR  k=64: halts at (N,a,b,c)=(4, 0, 0, 4)  (matches reference)
+  IR  k=4: still running at N=25
+  IR  k=5: still running at N=25
+  IR  k=13: still running at N=25
+  IR  k=114: still running at N=25
+  CM  three_cubes_6: halted after 16,620 steps
+magic square of squares
+  IR  squares required at ('e+a', 'e-a'): halts at (m,a,b)=(10, 96, 1)  (matches reference)
+  IR  squares required at ('e+a', 'e-a', 'e+b'): halts at (m,a,b)=(13, 120, 27)  (matches reference)
+  IR  squares required at ('e+a+b', 'e-a-b'): halts at (m,a,b)=(5, 13, 11)  (matches reference)
+  IR  squares required at ('e+a-b', 'e-a+b'): halts at (m,a,b)=(10, 97, 1)  (matches reference)
+  IR  full problem: still running at m=15
+union-closed sets
+  IR  threshold {'strict': True}: halts at (n,F)=(1, 3)  (matches reference)
+  IR  threshold {'num': 3, 'den': 4}: halts at (n,F)=(1, 3)  (matches reference)
+  IR  threshold {'num': 2, 'den': 3}: halts at (n,F)=(1, 3)  (matches reference)
+  IR  threshold {'num': 3, 'den': 5}: halts at (n,F)=(1, 3)  (matches reference)
+  IR  real (1/2): no counterexample, n reached 4, F=634
+  CM  union_closed_mut: halted after 6,627 steps
+  TM  union_closed_mut: halted after 1,233,917 steps (7106 states, 0.0s)
+quasiperfect
+  IR  sigma(n)=2n+0: halts at n=6  (matches reference)
+  IR  sigma(n)=2n+2: halts at n=20  (matches reference)
+  IR  sigma(n)=2n+3: halts at n=18  (matches reference)
+  IR  sigma(n)=2n+4: halts at n=12  (matches reference)
+  IR  sigma(n)=2n+1: still running at n=890
+  TM  quasiperfect_c0: halted after 516,617 steps (1097 states, 0.0s)
+Erdős–Gyárfás
+  IR  only cycles of length 8,16,...: halts at (n,mask)=(4, 63) = K4  (matches reference)
+  IR  real conjecture, all graphs n=4: no counterexample (reached STOP), 21,871 steps
+Landau n^2+1 (beeping)
+  IR  n<=10: 5 beeps (= #primes n^2+1)
+  IR  n<=40: 12 beeps (= #primes n^2+1)
+  IR  n<=100: 19 beeps (= #primes n^2+1)
+  TM  n<=12: halted, beep state visited 5 times (= 5)
+lockstep TM vs CM (real machines)
+  aliquot_276: TM matched CM registers after each of 10,000 CM steps (20,227,523 TM steps); minimized TM identical to unminimized for 200,000 steps
+  three_cubes_114: TM matched CM registers after each of 10,000 CM steps (5,684,579 TM steps); minimized TM identical to unminimized for 200,000 steps
+  magic_square_of_squares: TM matched CM registers after each of 10,000 CM steps (1,521,859 TM steps); minimized TM identical to unminimized for 200,000 steps
+  union_closed_sets: TM matched CM registers after each of 10,000 CM steps (2,021,521 TM steps); minimized TM identical to unminimized for 200,000 steps
+  quasiperfect: TM matched CM registers after each of 10,000 CM steps (1,324,155 TM steps); minimized TM identical to unminimized for 200,000 steps
+  erdos_gyarfas: TM matched CM registers after each of 10,000 CM steps (3,403,023 TM steps); minimized TM identical to unminimized for 200,000 steps
+  landau_n2p1_bbb: TM matched CM registers after each of 10,000 CM steps (1,457,445 TM steps); minimized TM identical to unminimized for 200,000 steps
