@@ -1,3 +1,0 @@
-regina>=7.3      # Poincaré: triangulations, homology, 3-sphere recognition
-cypari2>=2.2     # BSD: elliptic curves, L-functions, heights
-pytest
