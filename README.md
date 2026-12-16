@@ -1,6 +1,6 @@
 # Millennium Prize machines
 
-Machine encodings of four Millennium Prize problems, in the spirit of the
+Machine encodings of four Millennium Prize problems (Hodge in two forms), in the spirit of the
 Riemann-hypothesis and Goldbach machines used in Busy Beaver work. Each machine
 runs forever in a prescribed way **iff** the corresponding conjecture is true.
 
@@ -9,6 +9,7 @@ runs forever in a prescribed way **iff** the corresponding conjecture is true.
 | Poincaré | Π₁ | halting | never halts |
 | Birch–Swinnerton-Dyer (full, over ℚ) | Π₂ | BBB (beeping) | beeps infinitely often |
 | Hodge (varieties over ℚ̄) | Π₂ | BBB (beeping) | beeps infinitely often |
+| **Hodge (full, all complex varieties)** | Π¹₁ | all-inputs halting | halts on **every** infinite input tape |
 | Navier–Stokes (periodic, Clay B) | Π₃ | BBBB (cell-indexed beeping) | beeps at every tape cell only finitely often |
 
 Yang–Mills existence and mass gap is not included (see [below](#yang-mills)).
@@ -41,6 +42,12 @@ a head position), or it returns (halts).
   finitely often then f(s) → ∞. If some Mₓ beeps forever, cells 0…x are hit
   infinitely often. This acceptance condition is my own definition, one level
   above BBB. It is not a standard one.
+- **All-inputs halting (Π¹₁).** The machine reads an infinite input tape. The
+  statement is true iff it halts on *every* input, which means its computation
+  tree is well founded. This is beyond every finite level of the arithmetic
+  hierarchy. A single run can refute the statement (an input on which the
+  machine does not halt) but can never confirm it. The natural Busy-Beaver-style
+  score is the ordinal height of the computation tree, which is below ω₁^CK.
 
 ## The four machines
 
@@ -106,6 +113,37 @@ know of no unconditional reduction to ℚ̄; Voisin obtains one assuming Hodge
 classes are absolute. A counterexample found by this machine is still a
 counterexample to the full conjecture.
 
+### Full Hodge: [`millennium/hodge_full.py`](millennium/hodge_full.py) (Π¹₁)
+
+Here the complex variety is part of the input, so no reduction to ℚ̄ is
+needed. The input tape holds:
+
+- a header with ℙⁿ, the equation degrees, p, a margin δ, a rational base
+  point c′ and the rational coordinates of α in H^{2p}(X_{c′}, ℚ);
+- a Cauchy name of the complex coefficient vector c;
+- a challenge function h.
+
+For a fixed input:
+
+- "the name is invalid, or [c′, c] comes within δ of the discriminant" is Σ₁.
+  Every smooth c has some valid input describing it.
+- α is transported from X_{c′} to X_c along the segment (Ehresmann).
+- "α is not Hodge" is Σ₁ (a certified nonzero period).
+- "α is algebraic" is Σ₂: ∃w ∀k Q(w, k). Witnesses are cycles with
+  coefficients algebraic over ℚ(c). That suffices because the Hilbert-scheme
+  fibre over c is a variety over ℚ(c).
+
+Skolemising, ∃w ∀k Q(w, k) ⇔ ∀h ∃w Q(w, h(w)). So the full conjecture is
+∀(input) ∃n R, a Π¹₁ sentence. The machine halts on an input iff that input
+is not a counterexample.
+
+Whether the full conjecture is actually *arithmetical* is open as far as I
+know. It would follow from a reduction to ℚ̄. By Voisin's Proposition 0.5,
+such a reduction holds for every Hodge class whose Hodge locus is defined over
+ℚ̄, and the Hodge conjecture itself implies that all Hodge loci are. If that is
+established independently, the full conjecture collapses to the Π₂ machine
+above.
+
 ### Navier–Stokes: [`millennium/navier_stokes.py`](millennium/navier_stokes.py) (Π₃)
 
 This is periodic global regularity with zero forcing, which is Clay
@@ -134,6 +172,8 @@ quasihalts iff some F works for size A. `bbbb` combines the M_A.
 | Rigorous saturation index bound (needed when rank ≥ 1) | **unavailable**: needs a canonical-height lower bound (Cremona–Prickett–Siksek) |
 | \|Sel_m\| for m ≥ 2 | **unavailable**: PARI has no general m-Selmer groups |
 | Variety enumeration over ℚ̄, Betti numbers, certified periods, cycle classes | **unavailable** |
+| Full Hodge: Cauchy-name check | exact (this repo) |
+| Full Hodge: distance to the discriminant, transported periods, cycle witnesses over ℚ(c)‾ | **unavailable** |
 | Rational divergence-free data and its exact norm | exact (this repo) |
 | Rigorous (interval) Navier–Stokes integrator | **unavailable** |
 
@@ -156,6 +196,7 @@ pip install -r requirements.txt
 python run.py poincare --steps 20000
 python run.py bsd --steps 5000 --skip-unavailable
 python run.py hodge
+python run.py hodge-full          # runs on one sample input tape
 python run.py navier-stokes
 python -m pytest -q
 ```

@@ -176,3 +176,27 @@ def tuples(k: int):
 def zigzag(n: int) -> int:
     """Bijection N -> Z: 0, -1, 1, -2, 2, ..."""
     return n // 2 if n % 2 == 0 else -(n + 1) // 2
+
+
+# ------------------------------------------------- all-inputs halting (Pi^1_1)
+
+class Oracle:
+    """An infinite input tape g: N -> N, read one cell at a time."""
+
+    def __init__(self, g):
+        self._g = g
+
+    def __call__(self, i: int) -> int:
+        return self._g(i)
+
+
+def run_on_input(machine_factory, oracle: Oracle, max_steps: int) -> RunReport:
+    """Run an all-inputs machine on one infinite input.
+
+    Level "all-inputs halting": the encoded statement is TRUE iff the machine
+    halts on EVERY infinite input (equivalently, its computation tree is well
+    founded). Such statements are Pi^1_1, beyond every finite beeping level.
+    One run can only refute it, by finding an input on which the machine does
+    not halt; no finite set of runs can confirm it.
+    """
+    return run(machine_factory(oracle), max_steps)
