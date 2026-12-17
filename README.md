@@ -10,3 +10,4 @@ well-known open problems that are not Millennium Prize problems and are not alre
 * **Quasiperfect numbers:** BB(91)
 * **Landau's 4th problem (n²+1 primes):** BBB(85)
 * **Fibonacci primes:** BBB(92)
+* **5x+1 trajectories of 21, 25, 37, 41, 45 reach 1:** BB(50)–BB(74) (halting)

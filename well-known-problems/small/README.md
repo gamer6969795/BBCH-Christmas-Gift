@@ -1,6 +1,6 @@
 # Hand-designed 2-symbol cryptids
 
-All three machines are designed directly on a 0/1 tape. They share one technique.
+All machines are designed directly on a 0/1 tape. The first three share the divisibility engine below.
 
 ## Shared engine: divisibility with pointer gaps
 
@@ -43,6 +43,26 @@ anchor cell to the far side of N then turns the old N into the new M and T into 
 **Checks:** every round holds (Fₖ₋₁, Fₖ) for k = 4…17. The machine beeps exactly at F = 2, 3, 5, 13,
 89, 233. The design has 95 states, merged to 92 with the beep state (AE) kept separate.
 
+## 5x+1 trajectories, BB(50)–BB(74) (`src/fivex.py`)
+
+These machines decide whether the 5x+1 trajectory of the seeds 21, 25, 37, 41 and 45 reaches 1. The
+tape holds x in unary.
+
+* **Halving pass:** the machine erases X two cells at a time and builds h = ⌊x/2⌋ one cell per
+  pair.
+* **x even:** X runs out exactly, and h becomes the new x. If h = 1, the trajectory has reached 1
+  and the machine halts.
+* **x odd:** one cell is left over, and 5x+1 = 10h + 6. The machine builds that by appending 10
+  cells per cell of h, plus 6.
+
+Each machine is 29 states of logic plus one state per cell of the seed (50–74 states after
+merging).
+
+**Checks:** seeds known to reach 1 (2, 3, 4, 6, 8, 12, 16, 24, 32, 48, 64) all halt. Seeds 5, 13 and
+17, which fall into the 13- and 17-cycles, never halt; their simulated values match the true
+trajectory for 135–365 steps. For each real seed, the values on the tape match the 5x+1 trajectory
+as far as the simulation reached (values up to about 2,900). The merged machines were rechecked.
+
 ## Reproduce
 
-From `src/`, run `python3 test_qp2.py`, `python3 test_landau2.py` and `python3 test_fib2.py`.
+From `src/`, run `python3 test_qp2.py`, `python3 test_landau2.py` and `python3 test_fib2.py`, `python3 test_fivex.py`.
