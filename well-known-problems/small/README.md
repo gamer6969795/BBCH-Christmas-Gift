@@ -96,6 +96,19 @@ and 54 for s = 21, 25, 37, 41 and 45.
 * For each real seed, the solid blocks on the tape follow its trajectory in order, for example
   21 → 53 → 133 → 333 → 833 → 2083 and 25 → 63 → 158 → 79 → … → 1183.
 
+## Factorial primes, BBB(99) (`src/fact2.py`)
+
+This machine uses the same primality engine as Landau, with M = n and N = n! + 1. Moving to the
+next n uses the identity (n+1)! + 1 = (n! + 1) + n·n!. For each cell of M, a pass walks N's gap
+across n! of N's cells, appending one cell per step to a new block T. Then T is merged into N, and M
+grows by one.
+
+The design has 103 states, merged to 99 with the beep state (AE) kept separate.
+
+**Checks (`src/test_fact2.py`):** every round holds (n, n! + 1) for n = 2…7, up to
+5041. Both versions beep at exactly n! + 1 = 2, 3, 7 and stay silent on the composites
+25, 121, 721 and 5041.
+
 ## Artin's primitive root conjecture (base 2), BBB(103) (`src/artin2.py`)
 
 The machine beeps once for each odd p ≥ 3 for which the multiplicative order of 2 mod p is p − 1.
@@ -124,4 +137,4 @@ primitive root. Neither ever beeps for a composite p.
 
 ## Reproduce
 
-From `src/`, run `python3 test_qp2.py`, `python3 test_ap2.py`, `python3 test_landau2.py` and `python3 test_fib2.py`, `python3 test_artin2.py`, `python3 test_solitary2.py`, `python3 test_seeded.py`.
+From `src/`, run `python3 test_qp2.py`, `python3 test_ap2.py`, `python3 test_landau2.py` and `python3 test_fib2.py`, `python3 test_artin2.py`, `python3 test_fact2.py`, `python3 test_solitary2.py`, `python3 test_seeded.py`.

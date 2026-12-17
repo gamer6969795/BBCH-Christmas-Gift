@@ -16,6 +16,7 @@ source and tests are in `small/src/`.
 | Odd almost perfect numbers | Halts iff some odd n > 1 has σ(n) = 2n − 1 | **BB(97)** | [`odd_almost_perfect_2symbol.txt`](small/odd_almost_perfect_2symbol.txt) |
 | Landau's 4th problem (n²+1 primes) | Beeps once per n with n²+1 prime; beeps forever iff there are infinitely many | **BBB(85)**, beep state AE | [`landau_n2p1_2symbol.txt`](small/landau_n2p1_2symbol.txt) |
 | Fibonacci primes | Beeps once per prime Fibonacci number; beeps forever iff there are infinitely many | **BBB(92)**, beep state AE | [`fibonacci_primes_2symbol.txt`](small/fibonacci_primes_2symbol.txt) |
+| Factorial primes (n!+1) | Beeps once per n with n!+1 prime; beeps forever iff there are infinitely many | **BBB(99)**, beep state AE | [`factorial_primes_2symbol.txt`](small/factorial_primes_2symbol.txt) |
 | Artin's primitive root conjecture (base 2) | Beeps once per prime with 2 as a primitive root; beeps forever iff there are infinitely many | **BBB(103)**, beep state CE | [`artin_base2_2symbol.txt`](small/artin_base2_2symbol.txt) |
 | 5x+1 trajectory of 21 | Halts iff it reaches 1 | **BB(30)** | [`5x1_seed21_2symbol.txt`](small/5x1_seed21_2symbol.txt) |
 | 5x+1 trajectory of 25 | Halts iff it reaches 1 | **BB(34)** | [`5x1_seed25_2symbol.txt`](small/5x1_seed25_2symbol.txt) |
@@ -43,5 +44,5 @@ source and tests are in `small/src/`.
   state is visited only finitely often.
 * **Proofs:** no Lean proofs are included yet.
 * **Earlier material:** compiled machines, multi-symbol machines, and machines for other problems
-  (factorial primes, solitary numbers, aliquot 276, three cubes 114, and others) were removed. They
+  (aliquot 276, three cubes 114, and others) were removed. They
   are still in the git history.
