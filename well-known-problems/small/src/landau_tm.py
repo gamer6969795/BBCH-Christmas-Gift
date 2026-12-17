@@ -12,8 +12,8 @@ from tmdsl import TM
 XC = 'aAcC'
 
 
-def build(fib=False):
-    m = TM('0bBaAcCq' + ('n' if fib else ''), 'I0')
+def build(fib=False, fact=False):
+    m = TM('0bBaAcCq' + ('n' if fib else '') + ('nxyz' if fact else ''), 'I0')
     m.rule('I0', '0', 'a', 'L', 'I1')
     m.rule('I1', '0', 'c', 'L', 'G7')          # tape: c a   (n = 1, X = 2)
     for F in ('F', ''):
@@ -46,8 +46,22 @@ def build(fib=False):
     m.rule('NXL', 'ac', None, 'L', 'NXL')
     m.rule('NXL', 'bB', '0', 'L', 'NXL')
     m.rule('NXL', '0', None, 'R', 'G1')
-    m.rule('G1', '0q', None, 'R', 'G1')
-    if not fib:
+    if fact:   # X = n!+1, n flagged cells.  per flagged cell: append a copy of all old cells but the first
+        m.rule('G1', '0q', None, 'R', 'G1')
+        m.rule('G1', 'c', 'q', 'L', 'PB')
+        m.rule('G1', 'a', 'c', 'R', 'FZ')
+        m.rule('PB', 'aqc', None, 'L', 'PB'); m.rule('PB', '0', None, 'R', 'P1F')
+        m.rule('P1F', 'q', 'z', 'L', 'PB1')                    # first cell: mark, no copy
+        m.rule('PB1', 'aqcxyzn', None, 'L', 'PB1'); m.rule('PB1', '0', None, 'R', 'P1')
+        m.rule('P1', 'xyz', None, 'R', 'P1')
+        m.rule('P1', 'a', 'x', 'R', 'P2'); m.rule('P1', 'c', 'y', 'R', 'P2'); m.rule('P1', 'q', 'z', 'R', 'P2')
+        m.rule('P1', 'n0', None, 'L', 'UM')                    # pass done
+        m.rule('P2', 'aqcxyzn', None, 'R', 'P2'); m.rule('P2', '0', 'n', 'L', 'PB1')
+        m.rule('UM', 'x', 'a', 'L', 'UM'); m.rule('UM', 'y', 'c', 'L', 'UM'); m.rule('UM', 'z', 'q', 'L', 'UM')
+        m.rule('UM', '0', None, 'R', 'G1')
+        m.rule('FZ', 'a', None, 'R', 'FZ'); m.rule('FZ', 'n', 'a', 'R', 'FZ'); m.rule('FZ', '0', None, 'L', 'G7')
+    elif not fib:
+        m.rule('G1', '0q', None, 'R', 'G1')
         m.rule('G1', 'c', 'q', 'R', 'G2')      # for each flagged cell: append 2 cells
         m.rule('G1', 'a', 'c', 'R', 'G6')      # then flag one more cell, append 1 cell
         m.rule('G2', 'ac', None, 'R', 'G2')
@@ -59,6 +73,7 @@ def build(fib=False):
         m.rule('G6', '0', 'a', 'L', 'G7')
     else:  # X = F_k, flagged = F_(k-1):  append one new cell (n) per flagged cell
         m.rule('G1', 'c', 'q', 'R', 'G2')
+        m.rule('G1', '0q', None, 'R', 'G1')
         m.rule('G1', 'a', 'c', 'R', 'FZ')      # then flag all old cells, n -> a
         m.rule('G2', 'acn', None, 'R', 'G2')
         m.rule('G2', '0', 'n', 'L', 'G4')

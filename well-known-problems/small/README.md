@@ -11,6 +11,14 @@ named state is entered only finitely often.
 | Quasiperfect numbers | Halts iff some n has σ(n) = 2n + 1 | **BB(24,9)** | BB(1106) |
 | Landau's 4th problem | Beep state entered once per prime n²+1 | **BBB(22,8)**, beep state N | BBB(709) |
 | Fibonacci primes | Beep state entered once per prime Fibonacci number | **BBB(21,9)**, beep state N | – (new) |
+| Factorial primes n!+1 | Beep state entered once per prime n!+1 | **BBB(25,12)**, beep state N | – (new) |
+| Is 10 solitary? | Halts iff some n ≠ 10 has σ(n)/n = 9/5 | **BB(36,13)** | – (new) |
+| Is 14 solitary? | Halts iff some n ≠ 14 has σ(n)/n = 12/7 | **BB(42,15)** | – (new) |
+| Is 15 solitary? | Halts iff some n ≠ 15 has σ(n)/n = 8/5 | **BB(41,11)** | – (new) |
+| Is 20 solitary? | Halts iff some n ≠ 20 has σ(n)/n = 21/10 | **BB(51,27)** | – (new) |
+
+Machines with 10 or more symbols are given only as `.csv` (state, read, write, move, next, with
+symbols numbered), because single-digit symbols in the compact text format would be ambiguous.
 
 ## How they work
 
@@ -21,6 +29,12 @@ named state is entered only finitely often.
 * **Quasiperfect.** The n cells plus one extra cell form a "budget". Each proper divisor d
   spends d budget cells. The machine halts iff the budget is used up exactly, i.e. s(n) = n + 1;
   overspending abandons that n early.
+* **Solitary numbers.** n has the same abundancy as N iff u·s(n) = v·n, where s(n)/n = v/u in lowest
+  terms (s = sum of proper divisors). Each N cell holds a spend level from 0 to v, so the budget is v·n
+  units, and each proper divisor d spends u·d units. The search starts at n = N+1; no n < N
+  has the same abundancy, which the test checks.
+* **Factorial primes.** n flagged cells; for each flag, one pass appends a copy of every old cell except
+  the first. That turns n!+1 into (n+1)!+1.
 * **Landau / Fibonacci.** The first n cells (Landau) or the first F₍ₖ₋₁₎ cells (Fibonacci) carry a flag,
   which acts as a second counter inside the same block. One growth sweep turns n²+1 into (n+1)²+1, or
   Fₖ into Fₖ₊₁.
@@ -34,5 +48,12 @@ named state is entered only finitely often.
   holds n²+1 and n at the start of each round.
 * **Fibonacci:** the tape holds (Fₖ, Fₖ₋₁) at every round for k = 3…16, and it beeps exactly at
   2, 3, 5, 13, 89, 233.
+
+* **Factorial primes:** the tape holds n!+1 with n flags for n = 1…7 (up to 5041), and it beeps exactly at
+  2, 3 and 7.
+* **Solitary 10/14/15/20:** the same machine started at n = 1 halts at exactly N (N's own abundancy).
+  Variants with other targets halt at the reference answer (perfect: 6 and 28; σ = 3n/2: 2; σ = 3n: 120;
+  3s = 4n: 12; 2s = 3n: 24). The real machines reject every n from N+1 up to about 85–97.
+  OEIS A074902 notes that any friend of these numbers would have to exceed 10³⁰.
 
 No Lean proofs yet.

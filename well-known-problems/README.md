@@ -24,7 +24,7 @@ visited only finitely often.
 
 **Multi-symbol versions** of all seven (much fewer states, many more symbols) are in [`multisymbol/`](multisymbol/).
 
-**Hand-designed small versions** of some of these (and a new Fibonacci-primes machine) are in [`small/`](small/): quasiperfect BB(24,9), Landau BBB(22,8), Fibonacci primes BBB(21,9).
+**Hand-designed small versions** of some of these (and a new Fibonacci-primes machine) are in [`small/`](small/): quasiperfect BB(24,9), Landau BBB(22,8), Fibonacci primes BBB(21,9), factorial primes BBB(25,12), and "is N solitary?" for N = 10, 14, 15, 20 (BB(36–51)). All are under 100 states.
 
 The machines in the table above are **compiled** machines, so their sizes are generous upper bounds, not hand-optimised records.
 No Lean proofs are included yet.
