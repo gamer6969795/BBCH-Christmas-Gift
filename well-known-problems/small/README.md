@@ -43,6 +43,20 @@ The design has 99 states, merged to 97.
 * The real machine tests n = 3, 5, 7, …, 127 in order, with S = σ(n) + 1 each time, and never
   halts.
 
+## Solitary numbers 10, 14, 15, 20, BB(111)–BB(138) (`src/qp2.py`, `build(c=0, u, w, n0=N+1)`)
+
+These machines are the quasiperfect engine with two changes. Each divisor step appends u cells to
+S, and the final check erases w cells per cell of N, so the machine halts iff u·σ(n) = w·n.
+Here σ(N)/N = w/u, for example 5·σ(n) = 9n for N = 10. The search starts at n = N + 1. The size
+grows with u, w and N: 111, 120, 115 and 138 states for N = 10, 14, 15 and 20.
+
+**Checks (`src/test_solitary2.py`):**
+
+* Started at n = 1 instead, each machine halts at exactly N.
+* Each real machine tests n = N+1, N+2, … in order, with S = u·σ(n) every time, and never halts.
+  This was checked through n ≈ 90.
+* The merged versions were rechecked.
+
 ## Landau's 4th problem, BBB(85) (`src/landau2.py`)
 
 The tape layout is `M | anchor | N | D | F1 F2`, with M = n and N = n²+1. The machine tries
@@ -110,4 +124,4 @@ primitive root. Neither ever beeps for a composite p.
 
 ## Reproduce
 
-From `src/`, run `python3 test_qp2.py`, `python3 test_ap2.py`, `python3 test_landau2.py` and `python3 test_fib2.py`, `python3 test_artin2.py`, `python3 test_seeded.py`.
+From `src/`, run `python3 test_qp2.py`, `python3 test_ap2.py`, `python3 test_landau2.py` and `python3 test_fib2.py`, `python3 test_artin2.py`, `python3 test_solitary2.py`, `python3 test_seeded.py`.

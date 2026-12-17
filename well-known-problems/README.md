@@ -1,6 +1,6 @@
 # Cryptids for well-known open problems
 
-These are 2-symbol Turing machines, each with at most about 100 states (all under 100 except Artin, at 103), whose halting or beeping
+These are 2-symbol Turing machines, mostly under 100 states (Artin and the solitary-number machines are slightly over), whose halting or beeping
 behaviour is equivalent to a famous open problem. Millennium Prize problems are excluded, and so is
 every problem already listed on the [bbchallenge Cryptids page](https://wiki.bbchallenge.org/wiki/Cryptids)
 as of 2026-12-17. The 5x+1 machines are seeded versions of an existing cryptid (see below); the others are hand-designed. They live in [`small/`](small/), and their
@@ -9,6 +9,10 @@ source and tests are in `small/src/`.
 | Problem | Behaviour | Machine | File |
 |---|---|---|---|
 | Quasiperfect numbers | Halts iff some n has σ(n) = 2n + 1 | **BB(91)** | [`quasiperfect_2symbol.txt`](small/quasiperfect_2symbol.txt) |
+| Is 10 solitary? | Halts iff some n ≠ 10 has σ(n)/n = 9/5 | **BB(111)** | [`solitary_10_2symbol.txt`](small/solitary_10_2symbol.txt) |
+| Is 14 solitary? | Halts iff some n ≠ 14 has σ(n)/n = 12/7 | **BB(120)** | [`solitary_14_2symbol.txt`](small/solitary_14_2symbol.txt) |
+| Is 15 solitary? | Halts iff some n ≠ 15 has σ(n)/n = 8/5 | **BB(115)** | [`solitary_15_2symbol.txt`](small/solitary_15_2symbol.txt) |
+| Is 20 solitary? | Halts iff some n ≠ 20 has σ(n)/n = 21/10 | **BB(138)** | [`solitary_20_2symbol.txt`](small/solitary_20_2symbol.txt) |
 | Odd almost perfect numbers | Halts iff some odd n > 1 has σ(n) = 2n − 1 | **BB(97)** | [`odd_almost_perfect_2symbol.txt`](small/odd_almost_perfect_2symbol.txt) |
 | Landau's 4th problem (n²+1 primes) | Beeps once per n with n²+1 prime; beeps forever iff there are infinitely many | **BBB(85)**, beep state AE | [`landau_n2p1_2symbol.txt`](small/landau_n2p1_2symbol.txt) |
 | Fibonacci primes | Beeps once per prime Fibonacci number; beeps forever iff there are infinitely many | **BBB(92)**, beep state AE | [`fibonacci_primes_2symbol.txt`](small/fibonacci_primes_2symbol.txt) |
@@ -21,6 +25,9 @@ source and tests are in `small/src/`.
 
 * **Format:** the standard text format, started on a blank tape, with state names A…Z, AA, AB, …
   and `---` for an undefined (halting) transition.
+* **Solitary numbers:** whether 10, 14, 15 and 20 have any "friend" (another n with the same
+  abundancy σ(n)/n) is open. Each machine searches n ≥ N+1 for u·σ(n) = w·n, where σ(N)/N = w/u.
+  No n < N has the same abundancy; the test checks this.
 * **5x+1 seeds:** each machine is the Cryptids page's 5n+1 machine by Kevin Knight (Math Kook),
   BB(9) `1RB0LC_1LC---_0RH1LD_1LE1LC_1RE1RF_0LG0LF_0LE1LA_0RE0RI_0LA1RI`, which decides seed 7.
   Its 9 states are kept unchanged and only the start-up is replaced: s new states write s ones and
