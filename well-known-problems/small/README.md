@@ -43,26 +43,25 @@ anchor cell to the far side of N then turns the old N into the new M and T into 
 **Checks:** every round holds (Fₖ₋₁, Fₖ) for k = 4…17. The machine beeps exactly at F = 2, 3, 5, 13,
 89, 233. The design has 95 states, merged to 92 with the beep state (AE) kept separate.
 
-## 5x+1 trajectories, BB(50)–BB(74) (`src/fivex.py`)
+## 5x+1 trajectories, BB(30)–BB(54) (`src/seeded.py`)
 
-These machines decide whether the 5x+1 trajectory of the seeds 21, 25, 37, 41 and 45 reaches 1. The
-tape holds x in unary.
+These machines are seeded versions of the existing 5n+1 cryptid by Kevin Knight (Math Kook), BB(9),
+which decides whether 7 reaches 1. That machine keeps x in unary and applies the accelerated map
+(x/2 or (5x+1)/2). After a 20-step start-up it holds 7 as a solid block of ones, with the head on
+the second-to-last one, in state A.
 
-* **Halving pass:** the machine erases X two cells at a time and builds h = ⌊x/2⌋ one cell per
-  pair.
-* **x even:** X runs out exactly, and h becomes the new x. If h = 1, the trajectory has reached 1
-  and the machine halts.
-* **x odd:** one cell is left over, and 5x+1 = 10h + 6. The machine builds that by appending 10
-  cells per cell of h, plus 6.
+The seeded versions keep its 9 states unchanged and prepend s states that write s ones and hand
+over to state A in that same configuration. Seed s therefore costs s + 9 states: 30, 34, 46, 50
+and 54 for s = 21, 25, 37, 41 and 45.
 
-Each machine is 29 states of logic plus one state per cell of the seed (50–74 states after
-merging).
+**Checks (`src/test_seeded.py`):**
 
-**Checks:** seeds known to reach 1 (2, 3, 4, 6, 8, 12, 16, 24, 32, 48, 64) all halt. Seeds 5, 13 and
-17, which fall into the 13- and 17-cycles, never halt; their simulated values match the true
-trajectory for 135–365 steps. For each real seed, the values on the tape match the 5x+1 trajectory
-as far as the simulation reached (values up to about 2,900). The merged machines were rechecked.
+* Seed 7 reproduces the original machine's configuration after its 20-step start-up.
+* Seeds known to reach 1 (2, 3, 4, 6, 8, 12, 16, 24, 32, 48, 64) all halt.
+* Seeds 5, 13 and 17 never halt: they cycle, and the tape follows the cycle exactly.
+* For each real seed, the solid blocks on the tape follow its trajectory in order, for example
+  21 → 53 → 133 → 333 → 833 → 2083 and 25 → 63 → 158 → 79 → … → 1183.
 
 ## Reproduce
 
-From `src/`, run `python3 test_qp2.py`, `python3 test_landau2.py` and `python3 test_fib2.py`, `python3 test_fivex.py`.
+From `src/`, run `python3 test_qp2.py`, `python3 test_landau2.py` and `python3 test_fib2.py`, `python3 test_seeded.py`.

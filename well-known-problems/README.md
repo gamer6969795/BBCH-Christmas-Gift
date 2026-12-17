@@ -3,7 +3,7 @@
 These are 2-symbol Turing machines, each with fewer than 100 states, whose halting or beeping
 behaviour is equivalent to a famous open problem. Millennium Prize problems are excluded, and so is
 every problem already listed on the [bbchallenge Cryptids page](https://wiki.bbchallenge.org/wiki/Cryptids)
-as of 2026-12-17. All machines are hand-designed. They live in [`small/`](small/), and their
+as of 2026-12-17. The 5x+1 machines are seeded versions of an existing cryptid (see below); the others are hand-designed. They live in [`small/`](small/), and their
 source and tests are in `small/src/`.
 
 | Problem | Behaviour | Machine | File |
@@ -11,15 +11,20 @@ source and tests are in `small/src/`.
 | Quasiperfect numbers | Halts iff some n has σ(n) = 2n + 1 | **BB(91)** | [`quasiperfect_2symbol.txt`](small/quasiperfect_2symbol.txt) |
 | Landau's 4th problem (n²+1 primes) | Beeps once per n with n²+1 prime; beeps forever iff there are infinitely many | **BBB(85)**, beep state AE | [`landau_n2p1_2symbol.txt`](small/landau_n2p1_2symbol.txt) |
 | Fibonacci primes | Beeps once per prime Fibonacci number; beeps forever iff there are infinitely many | **BBB(92)**, beep state AE | [`fibonacci_primes_2symbol.txt`](small/fibonacci_primes_2symbol.txt) |
-| 5x+1 trajectory of 21 | Halts iff it reaches 1 | **BB(50)** | [`5x1_seed21_2symbol.txt`](small/5x1_seed21_2symbol.txt) |
-| 5x+1 trajectory of 25 | Halts iff it reaches 1 | **BB(54)** | [`5x1_seed25_2symbol.txt`](small/5x1_seed25_2symbol.txt) |
-| 5x+1 trajectory of 37 | Halts iff it reaches 1 | **BB(66)** | [`5x1_seed37_2symbol.txt`](small/5x1_seed37_2symbol.txt) |
-| 5x+1 trajectory of 41 | Halts iff it reaches 1 | **BB(70)** | [`5x1_seed41_2symbol.txt`](small/5x1_seed41_2symbol.txt) |
-| 5x+1 trajectory of 45 | Halts iff it reaches 1 | **BB(74)** | [`5x1_seed45_2symbol.txt`](small/5x1_seed45_2symbol.txt) |
+| 5x+1 trajectory of 21 | Halts iff it reaches 1 | **BB(30)** | [`5x1_seed21_2symbol.txt`](small/5x1_seed21_2symbol.txt) |
+| 5x+1 trajectory of 25 | Halts iff it reaches 1 | **BB(34)** | [`5x1_seed25_2symbol.txt`](small/5x1_seed25_2symbol.txt) |
+| 5x+1 trajectory of 37 | Halts iff it reaches 1 | **BB(46)** | [`5x1_seed37_2symbol.txt`](small/5x1_seed37_2symbol.txt) |
+| 5x+1 trajectory of 41 | Halts iff it reaches 1 | **BB(50)** | [`5x1_seed41_2symbol.txt`](small/5x1_seed41_2symbol.txt) |
+| 5x+1 trajectory of 45 | Halts iff it reaches 1 | **BB(54)** | [`5x1_seed45_2symbol.txt`](small/5x1_seed45_2symbol.txt) |
 
 * **Format:** the standard text format, started on a blank tape, with state names A…Z, AA, AB, …
   and `---` for an undefined (halting) transition.
-* **5x+1 seeds:** the map is x → x/2 (x even), 5x+1 (x odd). The fate of these seeds is open:
+* **5x+1 seeds:** each machine is the Cryptids page's 5n+1 machine by Kevin Knight (Math Kook),
+  BB(9) `1RB0LC_1LC---_0RH1LD_1LE1LC_1RE1RF_0LG0LF_0LE1LA_0RE0RI_0LA1RI`, which decides seed 7.
+  Its 9 states are kept unchanged and only the start-up is replaced: s new states write s ones and
+  hand over to the original state A on the second-to-last one. That is exactly the configuration
+  the original reaches for seed 7 after 20 steps. A seed s therefore costs s + 9 states.
+  The map is is x → x/2 (x even), 5x+1 (x odd). The fate of these seeds is open:
   OEIS A267970 lists them and notes there is no known proof that 7, 9, 11, etc. do not eventually
   cycle. The Cryptids page already has seed 7 (BB(9)). The seeds here were chosen because their
   trajectories do not merge with 7's or with each other's within the first 600 steps. Seeds such as
