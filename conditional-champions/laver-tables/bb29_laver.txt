@@ -1,0 +1,7 @@
+# BB(29) conditional champion
+# Halts (with runtime > q^13(5)) assuming: 16-huge
+# Discovered by: hzyhhzy and GPT Astra, Dec 2026 (not independently verified)
+# Source: https://github.com/hzyhhzy/laver-table-results/blob/main/busy-beaver/critical-sequence-iterates/markerless/R17-29.txt
+# Listed on: https://wiki.bbchallenge.org/wiki/Champions#Conditional_Champions
+# Format: standard text format, start state A; states past z are written [n] (0-based); '---' = halt/unused
+1RU0LF_1Rc1RG_1LB1RC_1LI1LD_1RE1RS_0LQ1LD_1LO0RG_0RH1RL_1LI0LN_0RJ1RS_0RH0LK_0RS1RL_0LP0LM_1LT1LN_0LI0La_0RE1RJ_0LQ0LK_1RR0RC_0LA1LM_1RR0LT_1RV0Lb_1RW---_1RX1La_0RY1LO_0RG1Lc_0LM0Ra_0La0LU_0Lc0LI_0LZ0RZ

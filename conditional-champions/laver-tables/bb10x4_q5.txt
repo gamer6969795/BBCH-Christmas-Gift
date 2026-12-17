@@ -1,0 +1,7 @@
+# BB(10,4) conditional champion
+# Halts (with runtime > q(5)) assuming: 4-huge
+# Discovered by: hzyhhzy and GPT Astra, Dec 2026 (not independently verified)
+# Source: https://github.com/hzyhhzy/laver-table-results/blob/main/busy-beaver/q5-10x4/transitions.txt
+# Listed on: https://wiki.bbchallenge.org/wiki/Champions#Conditional_Champions
+# Format: standard text format, start state A; states past z are written [n] (0-based); '---' = halt/unused
+1LG3LA2LJ1LA_3LC3LF3RE1RB_1LA1LA3LE1RC_3LE0RB3LE1RD_3RZ2LA2LA0LH_3RH3RD0RF1RB_1RD3LG3LG3LC_2RE2RH1LH3RI_2RE1RI0LG2RG_0RF2LJ3LG2LJ

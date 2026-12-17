@@ -1,0 +1,7 @@
+# BB(88) conditional champion
+# Halts (with runtime > F_1(2)+2 > f_{ε_{Λ+1}}(6)) assuming: I2
+# Discovered by: maxilism, Dec 2026 (not independently verified)
+# Source: https://github.com/maxilism/busy-beaver-research/blob/dbf59fa2930e2c01f21978e80c213a74956fbea7/support/verification/laver-table-yarn-milestones/88.txt
+# Listed on: https://wiki.bbchallenge.org/wiki/Champions#Conditional_Champions
+# Format: standard text format, start state A; states past z are written [n] (0-based); '---' = halt/unused
+1LB0RC_0LD1RB_1LE1RC_0LF1LG_1LH1LI_0LJ0LK_1LC0RL_1RF1RH_1LM0LN_1LO1LJ_0LP1LK_0RQ1RL_1LG0LR_0LS1LN_1LI0LT_0LU1LP_0RV1RL_0RR1LW_0LX1LS_1LY1LT_1RZ1LU_0RV1Ra_1Lb1Lc_1Rd1LX_0LY1Le_0Rf1RZ_1Rg1Ra_0Lb0Lh_---1Li_0Rj1Rd_1Rk1Rl_0Rm1Rn_0Lo0Lp_0Lh0LM_0Rq1Li_1Lr1Rj_0Rk0Rs_0Rl0Rt_1Rq1Rm_0RH1Rn_0Lu1Lo_0Lv1Lp_0Lw1RF_0Rx1LA_1Ly0Lz_1Ly1LY_0Lu1L[52]_0Lv1L[53]_0L[54]1Lw_0R[55]1Rx_0Ly0Le_1Lz1Rj_0L[56]1L[52]_0L[57]1L[53]_1R[58]0R[59]_0R[60]1R[55]_0R[61]1L[52]_1RA1L[53]_0RF1R[62]_1L[63]1R[59]_0R[60]1Rg_0R[64]1R[65]_1R[66]0R[67]_1R[68]0L[69]_0R[64]0R[61]_0R[70]1R[65]_0R[66]1R[71]_0R[67]0R[71]_1R[67]1R[66]_0L[72]1L[69]_0R[73]1R[74]_0R[75]1L[76]_0L[77]1L[72]_0L[73]1Li_0L[74]1L[78]_0RR1L[79]_0L[76]0L[68]_1R[80]1L[77]_0L[81]1L[63]_0L[82]0L[72]_0R[83]1R[80]_0L[83]0R[81]_0L[84]0L[85]_1L[54]1R[83]_1L[84]1L[86]_0L[85]0L[87]_1L[86]1L[79]_0R[64]0L[87]

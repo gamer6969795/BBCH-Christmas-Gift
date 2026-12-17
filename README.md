@@ -15,3 +15,10 @@ well-known open problems that are not Millennium Prize problems and are not alre
 * **Factorial primes (n!+1):** BBB(99)
 * **Artin's primitive root conjecture (base 2):** BBB(103)
 * **5x+1 trajectories of 21, 25, 37, 41, 45 reach 1:** BB(30)–BB(54) (halting; seeded from the existing 5n+1 cryptid)
+
+[`conditional-champions/`](conditional-champions/) collects the 18 conditional champions from the
+[bbchallenge Champions page](https://wiki.bbchallenge.org/wiki/Champions#Conditional_Champions).
+Each one halts only if an axiom beyond ZFC holds, so each is a cryptid in its own right:
+
+* **Laver tables (existence of q(5), n-huge, I2):** BB(24), BB(26), BB(27), BB(29), BB(30), BB(34), BB(37), BB(88), BB(15,3), BB(35,3), BB(10,4), BB(27,4), BB(20,5)
+* **1-consistency of ZF extensions (ZFC, Reinhardt, Berkeley, LCB, limit HLCB):** BB(358), BB(613), BB(840), BB(874), BB(919)
