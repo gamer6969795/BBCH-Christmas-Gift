@@ -82,6 +82,32 @@ and 54 for s = 21, 25, 37, 41 and 45.
 * For each real seed, the solid blocks on the tape follow its trajectory in order, for example
   21 → 53 → 133 → 333 → 833 → 2083 and 25 → 63 → 158 → 79 → … → 1183.
 
+## Artin's primitive root conjecture (base 2), BBB(103) (`src/artin2.py`)
+
+The machine beeps once for each odd p ≥ 3 for which the multiplicative order of 2 mod p is p − 1.
+Only primes can satisfy this (for a composite odd p the order is smaller than p − 1), so no
+primality test is needed. The machine beeps forever iff 2 is a primitive root of infinitely many
+primes.
+
+The tape layout is `Y | anchor | KF | X | Z`.
+
+* **X:** p ones and a gap. The gap position is v = 2ᵏ mod p, so wrapping at p is automatic.
+* **KF:** p ones and a gap. The gap position is the step counter k.
+* **Y and Z:** plain unary blocks.
+
+One step, v → 2v mod p, runs in three passes:
+
+1. Move Y into X's gap, wrapping at p.
+2. Move X's gap down to 0, adding one cell to both Y and Z each time.
+3. Move Z back into X's gap.
+
+When v returns to 1, the machine beeps iff this happened at step p − 1, which it reads directly from
+KF's gap position. Then all footprints grow by 2 for the next odd p.
+
+**Checks (`src/test_artin2.py`):** both the 104-state design and the merged 103-state version beep at
+exactly p = 3, 5, 11, 13, 19, 29, 37, 53, 59, 61, 67, 83, which are all primes up to 83 with 2 as a
+primitive root. Neither ever beeps for a composite p.
+
 ## Reproduce
 
-From `src/`, run `python3 test_qp2.py`, `python3 test_ap2.py`, `python3 test_landau2.py` and `python3 test_fib2.py`, `python3 test_seeded.py`.
+From `src/`, run `python3 test_qp2.py`, `python3 test_ap2.py`, `python3 test_landau2.py` and `python3 test_fib2.py`, `python3 test_artin2.py`, `python3 test_seeded.py`.

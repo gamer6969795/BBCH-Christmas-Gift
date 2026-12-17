@@ -1,6 +1,6 @@
 # Cryptids for well-known open problems
 
-These are 2-symbol Turing machines, each with fewer than 100 states, whose halting or beeping
+These are 2-symbol Turing machines, each with at most about 100 states (all under 100 except Artin, at 103), whose halting or beeping
 behaviour is equivalent to a famous open problem. Millennium Prize problems are excluded, and so is
 every problem already listed on the [bbchallenge Cryptids page](https://wiki.bbchallenge.org/wiki/Cryptids)
 as of 2026-12-17. The 5x+1 machines are seeded versions of an existing cryptid (see below); the others are hand-designed. They live in [`small/`](small/), and their
@@ -12,6 +12,7 @@ source and tests are in `small/src/`.
 | Odd almost perfect numbers | Halts iff some odd n > 1 has σ(n) = 2n − 1 | **BB(97)** | [`odd_almost_perfect_2symbol.txt`](small/odd_almost_perfect_2symbol.txt) |
 | Landau's 4th problem (n²+1 primes) | Beeps once per n with n²+1 prime; beeps forever iff there are infinitely many | **BBB(85)**, beep state AE | [`landau_n2p1_2symbol.txt`](small/landau_n2p1_2symbol.txt) |
 | Fibonacci primes | Beeps once per prime Fibonacci number; beeps forever iff there are infinitely many | **BBB(92)**, beep state AE | [`fibonacci_primes_2symbol.txt`](small/fibonacci_primes_2symbol.txt) |
+| Artin's primitive root conjecture (base 2) | Beeps once per prime with 2 as a primitive root; beeps forever iff there are infinitely many | **BBB(103)**, beep state CE | [`artin_base2_2symbol.txt`](small/artin_base2_2symbol.txt) |
 | 5x+1 trajectory of 21 | Halts iff it reaches 1 | **BB(30)** | [`5x1_seed21_2symbol.txt`](small/5x1_seed21_2symbol.txt) |
 | 5x+1 trajectory of 25 | Halts iff it reaches 1 | **BB(34)** | [`5x1_seed25_2symbol.txt`](small/5x1_seed25_2symbol.txt) |
 | 5x+1 trajectory of 37 | Halts iff it reaches 1 | **BB(46)** | [`5x1_seed37_2symbol.txt`](small/5x1_seed37_2symbol.txt) |
