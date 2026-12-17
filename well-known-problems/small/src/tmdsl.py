@@ -64,3 +64,44 @@ def tape_str(tape):
     if not ks:
         return ''
     return ''.join(tape[i] for i in range(min(ks), max(ks) + 1))
+
+
+def minimized(m):
+    """Moore-minimize a DSL TM; returns a new TM with merged states (start kept first)."""
+    from collections import deque
+    seen, q = {m.start}, deque([m.start])
+    while q:
+        s = q.popleft()
+        for t in m.T[s].values():
+            if t and t[2] not in seen:
+                seen.add(t[2]); q.append(t[2])
+    names = sorted(seen)
+    shape = lambda s: tuple('u' if x not in m.T[s] else None if m.T[s][x] is None else m.T[s][x][:2] for x in m.sym)
+    keys, cls = {}, {}
+    for s in names:
+        cls[s] = keys.setdefault(shape(s), len(keys))
+    while True:
+        k2, new = {}, {}
+        for s in names:
+            sig = (cls[s],) + tuple(cls[m.T[s][x][2]] if m.T[s].get(x) else None for x in m.sym)
+            new[s] = k2.setdefault(sig, len(k2))
+        if len(k2) == len(keys):
+            break
+        cls, keys = new, k2
+    rep = {}
+    for s in names:
+        rep.setdefault(cls[s], s)
+    out = TM(m.sym, rep[cls[m.start]])
+    out.order = []
+    q = deque([m.start])
+    done = set()
+    while q:
+        s = rep[cls[q.popleft()]]
+        if s in done: continue
+        done.add(s); out.order.append(s)
+        for x, t in m.T[s].items():
+            if t is None:
+                out.T[s][x] = None
+            else:
+                out.T[s][x] = (t[0], t[1], rep[cls[t[2]]]); q.append(t[2])
+    return out

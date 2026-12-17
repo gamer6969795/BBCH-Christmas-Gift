@@ -8,7 +8,7 @@ named state is entered only finitely often.
 
 | Problem | Behaviour | Domain | Compiled version |
 |---|---|---|---|
-| Quasiperfect numbers | Halts iff some n has σ(n) = 2n + 1 | **BB(24,9)** | BB(1106) |
+| Quasiperfect numbers | Halts iff some n has σ(n) = 2n + 1 | **BB(24,9)**; 2-symbol: **BB(91)** (`quasiperfect_2symbol.txt`) | BB(1106) |
 | Landau's 4th problem | Beep state entered once per prime n²+1 | **BBB(22,8)**, beep state N | BBB(709) |
 | Fibonacci primes | Beep state entered once per prime Fibonacci number | **BBB(21,9)**, beep state N | – (new) |
 | Factorial primes n!+1 | Beep state entered once per prime n!+1 | **BBB(25,12)**, beep state N | – (new) |
@@ -38,6 +38,26 @@ symbols numbered), because single-digit symbols in the compact text format would
 * **Landau / Fibonacci.** The first n cells (Landau) or the first F₍ₖ₋₁₎ cells (Fibonacci) carry a flag,
   which acts as a second counter inside the same block. One growth sweep turns n²+1 into (n+1)²+1, or
   Fₖ into Fₖ₊₁.
+
+## 2-symbol quasiperfect, BB(91) (`src/qp2.py`)
+
+The tape layout is `S | anchor | N | D | flag`:
+
+* N (= n) and D (= d) are unary blocks, each holding a single 0 as a "pointer gap".
+* S is the running divisor sum, growing to the left.
+* The fixed anchor cell lets every block be found by counting zeros.
+
+To test divisibility, N's gap advances one cell at a time while D's gap cycles through D. When N is
+exhausted with D's gap back at its start, d | n, and S grows by d. The flag records whether D's gap
+ever wrapped, which tells the machine when d > n. After that, it erases 2 cells of S per cell of N,
+then one more, and halts iff S is then exactly empty.
+
+The machine was designed with 93 states and merged automatically to 91. It is checked as follows
+(`src/test_qp2.py`):
+
+* With targets σ(n) = 2n, 2n+2, 2n+3, 2n+4 and 2n+12, the 93-state design halts at the reference n
+  (6, 20, 18, 12, 24). The merged 91-state version was rechecked on 2n, 2n+2 and 2n+4.
+* On the real problem, the S block equals σ(n) at every n = 1…107.
 
 ## Verification (`src/`)
 
