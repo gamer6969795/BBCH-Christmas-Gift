@@ -24,7 +24,7 @@ source and tests are in `small/src/`.
   Its 9 states are kept unchanged and only the start-up is replaced: s new states write s ones and
   hand over to the original state A on the second-to-last one. That is exactly the configuration
   the original reaches for seed 7 after 20 steps. A seed s therefore costs s + 9 states.
-  The map is is x → x/2 (x even), 5x+1 (x odd). The fate of these seeds is open:
+  The map is x → x/2 (x even), 5x+1 (x odd). The fate of these seeds is open:
   OEIS A267970 lists them and notes there is no known proof that 7, 9, 11, etc. do not eventually
   cycle. The Cryptids page already has seed 7 (BB(9)). The seeds here were chosen because their
   trajectories do not merge with 7's or with each other's within the first 600 steps. Seeds such as
