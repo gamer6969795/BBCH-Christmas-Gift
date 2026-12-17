@@ -75,6 +75,18 @@ The design has 87 states, merged to 85 with the beep state kept separate (state 
 the tape holds n and n²+1 correctly at every round. Up to n = 19 the machine beeps exactly at
 n = 1, 2, 4, 6, 10, 14, 16; the merged machine was rechecked separately.
 
+## 2-symbol Fibonacci primes, BBB(92) (`src/fib2.py`)
+
+This machine uses the same primality engine as the 2-symbol Landau machine, with M = Fₖ₋₁ and
+N = Fₖ. For the next round, a single loop builds a new block T = Fₖ₋₁ + Fₖ to the right of N. It
+first walks N's gap leftward, then consumes M from its left end, appending one cell to T per step.
+Moving the anchor cell to the far side of N then makes the old N the new M and T the new N, with no
+copying back.
+
+The design has 95 states, merged to 92 with the beep state kept separate (state AE). Every round
+holds (Fₖ₋₁, Fₖ) for k = 4…17. Both the 95- and 92-state versions beep exactly at
+F = 2, 3, 5, 13, 89, 233.
+
 ## Verification (`src/`)
 
 * **Quasiperfect:** the same machine with different budgets (s(n) = n, n+2, n+3, n+4, n+8, n+12)

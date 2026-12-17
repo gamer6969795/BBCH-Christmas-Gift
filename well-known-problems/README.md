@@ -13,7 +13,7 @@ All machines are hand-designed, and are in [`small/`](small/), with source and t
 |---|---|---|---|---|
 | Quasiperfect numbers | Halts iff some n has σ(n) = 2n + 1 | **BB(91)** | BB(24,9) | `quasiperfect_2symbol.txt`, `quasiperfect.txt` |
 | Landau's 4th problem (n²+1 primes) | Beeps once per prime n²+1 | **BBB(85)**, beep state AE | BBB(22,8), beep state N | `landau_n2p1_2symbol.txt`, `landau_n2p1.txt` |
-| Fibonacci primes | Beeps once per prime Fibonacci number | – | BBB(21,9), beep state N | `fibonacci_primes.txt` |
+| Fibonacci primes | Beeps once per prime Fibonacci number | **BBB(92)**, beep state AE | BBB(21,9), beep state N | `fibonacci_primes_2symbol.txt`, `fibonacci_primes.txt` |
 | Factorial primes (n!+1) | Beeps once per prime n!+1 | – | BBB(25,12), beep state N | `factorial_primes.csv` |
 | Is 10 solitary? | Halts iff some n ≠ 10 has σ(n)/n = 9/5 | – | BB(36,13) | `solitary_10.csv` |
 | Is 14 solitary? | Halts iff some n ≠ 14 has σ(n)/n = 12/7 | – | BB(42,15) | `solitary_14.csv` |
