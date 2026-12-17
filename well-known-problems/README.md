@@ -15,7 +15,7 @@ Firoozbakht, Wall–Sun–Sun, Sophie Germain, twin primes, Gilbreath, Erdős–
 | Is 14 solitary? | Halts iff some n ≠ 14 has σ(n)/n = 12/7 | – | **BB(42,15)** | `small/solitary_14.csv` |
 | Is 15 solitary? | Halts iff some n ≠ 15 has σ(n)/n = 8/5 | – | **BB(41,11)** | `small/solitary_15.csv` |
 | Is 20 solitary? | Halts iff some n ≠ 20 has σ(n)/n = 21/10 | – | **BB(51,27)** | `small/solitary_20.csv` |
-| Landau's 4th problem (n²+1 primes) | Beeps once per prime n²+1 | BBB(709), compiled | **BBB(22,8)**, hand-designed | `small/landau_n2p1.txt`, `machines/landau_n2p1_bbb.txt` |
+| Landau's 4th problem (n²+1 primes) | Beeps once per prime n²+1 | **BBB(85)**, hand-designed (beep state AE) | **BBB(22,8)**, hand-designed | `small/landau_n2p1_2symbol.txt`, `small/landau_n2p1.txt` |
 | Fibonacci primes | Beeps once per prime Fibonacci number | – | **BBB(21,9)**, hand-designed | `small/fibonacci_primes.txt` |
 | Factorial primes (n!+1) | Beeps once per prime n!+1 | – | **BBB(25,12)**, hand-designed | `small/factorial_primes.csv` |
 | Catalan–Dickson for 276 | Halts iff the aliquot sequence of 276 is bounded | BB(2620), compiled | BB(199,30), compiled | `machines/aliquot_276.txt`, `multisymbol/aliquot_276.csv` |

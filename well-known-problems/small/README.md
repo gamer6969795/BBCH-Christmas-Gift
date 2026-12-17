@@ -59,6 +59,22 @@ The machine was designed with 93 states and merged automatically to 91. It is ch
   (6, 20, 18, 12, 24). The merged 91-state version was rechecked on 2n, 2n+2 and 2n+4.
 * On the real problem, the S block equals σ(n) at every n = 1…107.
 
+## 2-symbol Landau, BBB(85) (`src/landau2.py`)
+
+The tape layout is `M | anchor | N | D | F1 F2`:
+
+* M = n, N = n²+1 and D = the trial divisor (starting at 2). N and D each carry a pointer gap.
+* F1/F2 record whether D's gap has wrapped at least once / at least twice.
+
+When N's gap reaches the end with D's gap back at D's start, d divides n²+1. If D wrapped only once
+at that point, then d = n²+1 and no smaller divisor was found, so the number is prime and the
+machine enters the beep state. For the next n, the machine fills N's gap (+1) and appends two cells
+per cell of M (+2n), then increments M.
+
+The design has 87 states, merged to 85 with the beep state kept separate (state AE). Through n = 20,
+the tape holds n and n²+1 correctly at every round. Up to n = 19 the machine beeps exactly at
+n = 1, 2, 4, 6, 10, 14, 16; the merged machine was rechecked separately.
+
 ## Verification (`src/`)
 
 * **Quasiperfect:** the same machine with different budgets (s(n) = n, n+2, n+3, n+4, n+8, n+12)

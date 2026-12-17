@@ -66,7 +66,7 @@ def tape_str(tape):
     return ''.join(tape[i] for i in range(min(ks), max(ks) + 1))
 
 
-def minimized(m):
+def minimized(m, protect=()):
     """Moore-minimize a DSL TM; returns a new TM with merged states (start kept first)."""
     from collections import deque
     seen, q = {m.start}, deque([m.start])
@@ -76,7 +76,7 @@ def minimized(m):
             if t and t[2] not in seen:
                 seen.add(t[2]); q.append(t[2])
     names = sorted(seen)
-    shape = lambda s: tuple('u' if x not in m.T[s] else None if m.T[s][x] is None else m.T[s][x][:2] for x in m.sym)
+    shape = lambda s: (s if s in protect else None,) + tuple('u' if x not in m.T[s] else None if m.T[s][x] is None else m.T[s][x][:2] for x in m.sym)
     keys, cls = {}, {}
     for s in names:
         cls[s] = keys.setdefault(shape(s), len(keys))
