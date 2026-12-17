@@ -23,6 +23,26 @@ iff S is then exactly empty, i.e. σ(n) = 2n + 1.
 n (6, 20, 18, 12, 24). On the real problem, S equals σ(n) at every n = 1…107. The design has 93
 states, merged automatically to 91; the merged version was rechecked.
 
+## Odd almost perfect numbers, BB(97) (`src/qp2.py`, `build(c=0, n0=3, credit=True, step=2)`)
+
+The only known almost perfect numbers (σ(n) = 2n − 1) are the powers of 2. Whether an odd one
+greater than 1 exists is open; it would need at least six prime factors. This machine is the
+quasiperfect machine with three changes:
+
+* **Free cell:** S starts each round with one free cell, so the final check becomes σ(n) + 1 = 2n.
+* **Odd n only:** N grows by 2 per round.
+* **Start at n = 3:** the first round has no free cell, which does not matter because 3 fails
+  either way.
+
+The design has 99 states, merged to 97.
+
+**Checks (`src/test_ap2.py`):**
+
+* Variants with targets σ(n) + 1 = n + c (c = 2, 5, 7, 10, 12) halt at the reference odd n
+  (5, 9, 25, 15, 21), in both the design and the merged version.
+* The real machine tests n = 3, 5, 7, …, 127 in order, with S = σ(n) + 1 each time, and never
+  halts.
+
 ## Landau's 4th problem, BBB(85) (`src/landau2.py`)
 
 The tape layout is `M | anchor | N | D | F1 F2`, with M = n and N = n²+1. The machine tries
@@ -64,4 +84,4 @@ and 54 for s = 21, 25, 37, 41 and 45.
 
 ## Reproduce
 
-From `src/`, run `python3 test_qp2.py`, `python3 test_landau2.py` and `python3 test_fib2.py`, `python3 test_seeded.py`.
+From `src/`, run `python3 test_qp2.py`, `python3 test_ap2.py`, `python3 test_landau2.py` and `python3 test_fib2.py`, `python3 test_seeded.py`.

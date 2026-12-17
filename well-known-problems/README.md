@@ -9,6 +9,7 @@ source and tests are in `small/src/`.
 | Problem | Behaviour | Machine | File |
 |---|---|---|---|
 | Quasiperfect numbers | Halts iff some n has σ(n) = 2n + 1 | **BB(91)** | [`quasiperfect_2symbol.txt`](small/quasiperfect_2symbol.txt) |
+| Odd almost perfect numbers | Halts iff some odd n > 1 has σ(n) = 2n − 1 | **BB(97)** | [`odd_almost_perfect_2symbol.txt`](small/odd_almost_perfect_2symbol.txt) |
 | Landau's 4th problem (n²+1 primes) | Beeps once per n with n²+1 prime; beeps forever iff there are infinitely many | **BBB(85)**, beep state AE | [`landau_n2p1_2symbol.txt`](small/landau_n2p1_2symbol.txt) |
 | Fibonacci primes | Beeps once per prime Fibonacci number; beeps forever iff there are infinitely many | **BBB(92)**, beep state AE | [`fibonacci_primes_2symbol.txt`](small/fibonacci_primes_2symbol.txt) |
 | 5x+1 trajectory of 21 | Halts iff it reaches 1 | **BB(30)** | [`5x1_seed21_2symbol.txt`](small/5x1_seed21_2symbol.txt) |

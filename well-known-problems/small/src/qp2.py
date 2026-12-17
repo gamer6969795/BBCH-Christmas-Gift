@@ -15,7 +15,7 @@ If D never wrapped then d > n: compare S with 2n + c (erase 2 per N cell, then c
 from tmdsl import TM
 
 
-def build(c=1, u=1, w=2, n0=1):
+def build(c=1, u=1, w=2, n0=1, credit=False, step=1):
     """halts iff some n >= n0 has u*sigma(n) = w*n + c."""
     m = TM('01', 'I0')
     R = m.rule
@@ -108,7 +108,12 @@ def build(c=1, u=1, w=2, n0=1):
     m.halt(f'ZE{c}', '0')                                           # |S| = 2n + c
     # ---- next n: erase S, fill N's gap (n+1), erase D and F, write D = 1
     R('X1', '1', '0', 'L', 'X1'); R('X1', '0', None, 'R', 'X2')
-    R('X2', '0', None, 'R', 'X2'); R('X2', '1', None, 'R', 'X3')    # anchor
+    if credit:
+        R('X2', '0', None, 'R', 'X2'); R('X2', '1', None, 'L', 'Xc1')
+        R('Xc1', '0', None, 'L', 'Xc2'); R('Xc2', '0', '1', 'R', 'Xc3')
+        R('Xc3', '0', None, 'R', 'Xc4'); R('Xc4', '1', None, 'R', 'X3')
+    else:
+        R('X2', '0', None, 'R', 'X2'); R('X2', '1', None, 'R', 'X3')    # anchor
     R('X3', '0', None, 'R', 'X4')
     R('X4', '1', None, 'R', 'X4'); R('X4', '0', '1', 'R', 'X5')
     R('X5', '1', None, 'R', 'X5'); R('X5', '0', None, 'R', 'K1')
@@ -116,7 +121,10 @@ def build(c=1, u=1, w=2, n0=1):
     R('K2', '1', '0', 'R', 'K2'); R('K2', '0', None, 'R', 'K3')
     R('K3', '01', '0', 'L', 'K4')
     R('K4', '0', None, 'L', 'K4'); R('K4', '1', None, 'R', 'K5')
-    R('K5', '0', '1', 'R', 'K6')
+    if step == 2:
+        R('K5', '0', '1', 'R', 'K5b'); R('K5b', '0', '1', 'R', 'K6')
+    else:
+        R('K5', '0', '1', 'R', 'K6')
     R('K6', '0', None, 'R', 'K7')
     R('K7', '0', None, 'R', 'K8')
     R('K8', '0', '1', 'L', 'K9')
