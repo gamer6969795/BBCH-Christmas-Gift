@@ -8,8 +8,8 @@ Firoozbakht, Wall–Sun–Sun, Sophie Germain, twin primes, Gilbreath, Erdős–
 
 | Problem | Behaviour | Domain | Machine |
 |---|---|---|---|
-| Catalan–Dickson conjecture for 276 | Halts iff the aliquot sequence of 276 is bounded (reaches 1 or becomes periodic). | BB(5074) | [`aliquot_276.txt`](machines/aliquot_276.txt) |
-| Sum of three cubes: 114 | Halts iff 114 = x³ + y³ + z³ for some integers x, y, z. | BB(3239) | [`three_cubes_114.txt`](machines/three_cubes_114.txt) |
+| Catalan–Dickson conjecture for 276 | Halts iff the aliquot sequence of 276 is bounded (reaches 1 or becomes periodic). | BB(2620) | [`aliquot_276.txt`](machines/aliquot_276.txt) |
+| Sum of three cubes: 114 | Halts iff 114 = x³ + y³ + z³ for some integers x, y, z. | BB(3135) | [`three_cubes_114.txt`](machines/three_cubes_114.txt) |
 | Magic square of squares (Gardner/LaBar) | Halts iff a 3×3 magic square of nine distinct positive perfect squares exists. | BB(3306) | [`magic_square_of_squares.txt`](machines/magic_square_of_squares.txt) |
 | Frankl union-closed sets conjecture | Halts iff some finite union-closed family (≠ ∅, {∅}) has no element in at least half its sets. | BB(7113) | [`union_closed_sets.txt`](machines/union_closed_sets.txt) |
 | Quasiperfect numbers | Halts iff some n has σ(n) = 2n + 1. | BB(1106) | [`quasiperfect.txt`](machines/quasiperfect.txt) |
@@ -21,6 +21,8 @@ format, with state names A…Z, AA, AB, … (bijective base 26), and `---` for a
 transition. Each `.csv` gives the same table as rows: state, read, write, move, next.
 The Landau machine follows the *beep state* convention: it quasihalts iff the named beep state is
 visited only finitely often.
+
+**Multi-symbol versions** of all seven (much fewer states, many more symbols) are in [`multisymbol/`](multisymbol/).
 
 **Hand-designed small versions** of some of these (and a new Fibonacci-primes machine) are in [`small/`](small/): quasiperfect BB(24,9), Landau BBB(22,8), Fibonacci primes BBB(21,9).
 

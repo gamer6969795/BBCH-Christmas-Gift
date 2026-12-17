@@ -3,19 +3,19 @@
   "name": "aliquot_276",
   "title": "Catalan–Dickson conjecture for 276",
   "behavior": "Halts iff the aliquot sequence of 276 is bounded (reaches 1 or becomes periodic).",
-  "domain": "BB(5074)",
-  "states": 5074,
-  "cm_instructions": 717,
-  "counters": 14
+  "domain": "BB(2620)",
+  "states": 2620,
+  "cm_instructions": 220,
+  "counters": 16
  },
  {
   "name": "three_cubes_114",
   "title": "Sum of three cubes: 114",
   "behavior": "Halts iff 114 = x³ + y³ + z³ for some integers x, y, z.",
-  "domain": "BB(3239)",
-  "states": 3239,
-  "cm_instructions": 339,
-  "counters": 14
+  "domain": "BB(3135)",
+  "states": 3135,
+  "cm_instructions": 265,
+  "counters": 16
  },
  {
   "name": "magic_square_of_squares",

@@ -59,13 +59,23 @@ def getbit(p, x, i, out=None):
         p.copy(out, 'GB')
 
 
+def setbig(p, r, c):
+    """r = c, built as f1*f2 (+rest) so the constant costs few states."""
+    p.reg('k1', 'k2')
+    f = int(c ** 0.5)
+    while f > 1 and c % f: f -= 1
+    if f <= 2:
+        p.set(r, c); return
+    p.set('k1', f); p.set('k2', c // f); p.mul(r, 'k1', 'k2'); p.clr('k1'); p.clr('k2')
+
+
 # ------------------------------------------------------------------ 1. aliquot 276
 def aliquot(start=276):
     """Halts iff the aliquot sequence of `start` is bounded (reaches 1 or
     becomes periodic).  Floyd cycle detection; hare is checked for 1."""
     p = Prog(f'aliquot_{start}')
-    p.reg('t', 'h', 'x', 'one')
-    p.set('t', start); p.set('h', start); p.set('one', 1)
+    p.reg('t', 'h', 'x', 'one', 'k1', 'k2')
+    setbig(p, 't', start); p.copy('h', 't'); p.set('one', 1)
     p.label('MAIN')
     p.copy('x', 't'); p.call('ALIQ', 'RAa'); p.copy('t', 'x')
     p.copy('x', 'h'); p.call('ALIQ', 'RAa'); p.copy('h', 'x')
@@ -104,7 +114,7 @@ def three_cubes(k=114):
     a^3+b^3+c^3 = k,  a^3+b^3 = k+c^3,  a^3 = k+b^3+c^3."""
     p = Prog(f'three_cubes_{k}')
     p.reg('N', 'a', 'b', 'c', 'A', 'B', 'C', 'S1', 'S2', 'K', 'w')
-    p.set('K', k)
+    setbig(p, 'K', k)
     p.label('OUT'); p.clr('a')
     p.label('LA'); p.mul('w', 'a', 'a'); p.mul('A', 'w', 'a'); p.clr('b')
     p.label('LB'); p.mul('w', 'b', 'b'); p.mul('B', 'w', 'b'); p.clr('c')

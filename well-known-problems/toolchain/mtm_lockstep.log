@@ -1,0 +1,9 @@
+aliquot_276: 10 IR instructions matched (2,000,000 TM steps); minimized == unminimized for 200,000 steps
+three_cubes_114: 116 IR instructions matched (2,000,000 TM steps); minimized == unminimized for 200,000 steps
+magic_square_of_squares: 387 IR instructions matched (2,000,000 TM steps); minimized == unminimized for 200,000 steps
+union_closed_sets: 833 IR instructions matched (2,000,000 TM steps); minimized == unminimized for 200,000 steps
+quasiperfect: 343 IR instructions matched (2,000,000 TM steps); minimized == unminimized for 200,000 steps
+erdos_gyarfas: 871 IR instructions matched (2,000,000 TM steps); minimized == unminimized for 200,000 steps
+landau_n2p1_bbb: 131 IR instructions matched (2,000,000 TM steps); minimized == unminimized for 200,000 steps
+magic_squares_mut: 1776 IR instructions matched, 100,000,000 TM steps
+union_closed_mut: 654 IR instructions matched, 1,240,038 TM steps
