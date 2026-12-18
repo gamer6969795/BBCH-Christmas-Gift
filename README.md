@@ -22,3 +22,11 @@ Each one halts only if an axiom beyond ZFC holds, so each is a cryptid in its ow
 
 * **Laver tables (existence of q(5), n-huge, I2):** BB(24), BB(26), BB(27), BB(29), BB(30), BB(34), BB(37), BB(88), BB(15,3), BB(35,3), BB(10,4), BB(27,4), BB(20,5)
 * **1-consistency of ZF extensions (ZFC, Reinhardt, Berkeley, LCB, limit HLCB):** BB(358), BB(613), BB(840), BB(874), BB(919)
+
+[`champion-improvements/`](champion-improvements/) holds improvements to rows of the
+[bbchallenge Champions page](https://wiki.bbchallenge.org/wiki/Champions):
+
+* **Strict improvements to listed lim(BMS) rows:** BB(79), BB(81), BB(83), BB(85), BB(87). The machines are unchanged and the proven inputs are larger,
+  e.g. BB(87) > F_lim(BMS)(4^1032−1039), up from F_lim(BMS)(10^600)
+* **Stale wiki rows already beaten in the source repositories:** BB(20), BB(208)
+* **Rows improved through lower-symbol tables**, plus small +1-step bumps for the blank rows BB(9), BB(10), BB(22)
