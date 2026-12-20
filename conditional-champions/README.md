@@ -55,6 +55,15 @@ so they are not included here.
 The 840, 874 and 919 tables came from maxilism's JSON files. Their many `---` arms are read-1
 transitions that the machine never uses. Each of those machines has one real halt.
 
+## New: BB(46) > q^(q^(q(5))(5))(5) ([`nested-q/`](nested-q/))
+
+This is a real improvement in the 2-symbol Laver row. It takes BB(37)'s machine and adds a second
+nested counter, giving `for p = 4, 6, …: k₁ = 2·max(1,D(p)); k₂ = 2·max(1,D(k₁)); halt if D(k₂) ≥ 2`.
+BB(37)'s first-success lemma, applied three times, shows that the first halting trial is
+p = 2^e₂ − 2, where e₂ > q^(e₁)(5) and e₁ is BB(37)'s whole bound. Only BB(37)'s preparation and
+trim windows change, and the machine has 46 states. The README there gives the arm accounting, the
+injected checks and a blank replay of 15 trials over 2.2 billion steps.
+
 ## New: 3-state conditional champions ([`three-state/`](three-state/))
 
 The wiki has no conditional champions with 3 states. Every machine in this folder is a 3-state
