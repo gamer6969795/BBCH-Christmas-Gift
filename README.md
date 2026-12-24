@@ -20,7 +20,6 @@ well-known open problems that are not Millennium Prize problems and are not alre
 only if an axiom beyond ZFC holds:
 
 * **New BB(46) > q^(q^(q(5))(5))(5):** BB(37) Laver machine with a second nested counter (9 more states, one more tower of q-iterations)
-* **New 3-state conditional champions (Shannon-style compilations of the wiki's champions, lockstep-checked):** BB(3,75) > q(5), BB(3,94), BB(3,96), BB(3,102), BB(3,109), BB(3,114), BB(3,126), BB(3,138) > q^(q(5))(5), BB(3,189) (I2), BB(3,1275) (1-Con ZFC), BB(3,2232), BB(3,3056), BB(3,3164), BB(3,3321) (1-Con ZF+limit HLCB)
 
 [`champion-improvements/`](champion-improvements/) holds improvements to rows of the
 [bbchallenge Champions page](https://wiki.bbchallenge.org/wiki/Champions):
