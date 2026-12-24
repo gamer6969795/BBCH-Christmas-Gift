@@ -65,7 +65,25 @@ The headline FGH bound does not change.
 
 Still open: (5,9), (7,9) and (11,9).
 
-## 5. Larger inputs for the proposed multicolor rows (hzyhhzy multicolor-e0)
+## 5. Iterated lower bound for q(5)
+
+[`q5-iterated/`](q5-iterated/) adds Lean files to [apgoucher/q5_bounds](https://github.com/apgoucher/q5_bounds).
+That repository proves q(5) > W_T(f_ε₀(2^2046)) by using one reflection deduction for T = ZFC + a proper class of 2-superhuge cardinals.
+These files use the same deduction repeatedly, as a closure property, to iterate it through a fast-growing hierarchy.
+
+Let M(x) be the largest least witness of a bounded Σ₁ sentence with a T-proof of code at most x.
+Let F₀(x) = max(x, M(x)) + 1 and F_{j+1}(x) = F_j^{x+1}(x). If q(5) exists, then
+
+    F_{N₀}(N₀) + 2 < d₆₄ < q₁₃(17) < q₁₁(5) < q(5),   N₀ = 2^2^2^f_ε₀(2^2046).
+
+In the standard fast-growing hierarchy this gives **q(5) > f_ω(N₀)** (with ω[n] = n), which drops M and is much weaker.
+Informally the bound is about f_{PTO(T)+ω}(N₀), but no notation reaches PTO(T).
+
+Lean status: `q5_iterated_of` and `q5_fgh_of` build and use only `propext`, `Classical.choice` and `Quot.sound`.
+They hold for any reflection deduction of the size of Goucher's `bounded_reflection`.
+`Final.lean`, which plugs in `bounded_reflection` itself, needs the full repository build, and I have not run it.
+
+## 6. Larger inputs for the proposed multicolor rows (hzyhhzy multicolor-e0)
 
 The machines are unchanged; they are hzyhhzy's proposed updates in [multicolor-e0](https://github.com/hzyhhzy/busy-beaver-results/blob/444038aace8ad50e75fd4ed40e65d110322aedd8/multicolor-e0/README.md) (commit `444038a`).
 Each proof grows the tape width with  W_p(h) = 2p − 30 + ⌈30·(5/4)^⌊(h−2p)/6⌋⌉  ([growth §2.1](https://github.com/hzyhhzy/busy-beaver-results/blob/444038aace8ad50e75fd4ed40e65d110322aedd8/multicolor-e0/growth.zh-CN.md)),
@@ -88,21 +106,3 @@ earlier k values (2, 3, 5, 10, 42; Tri 15, 64 / 16, 75) and changes only the las
 
 t is taken 3 below the lemma limit, so t and t−1 both qualify (the authors use both). For Tri I took m as the tree size plus 3.
 These rest on the authors' unchecked proofs; only the final-step arithmetic is new.
-
-## 5. Iterated lower bound for q(5)
-
-[`q5-iterated/`](q5-iterated/) adds Lean files to [apgoucher/q5_bounds](https://github.com/apgoucher/q5_bounds).
-That repository proves q(5) > W_T(f_ε₀(2^2046)) by using one reflection deduction for T = ZFC + a proper class of 2-superhuge cardinals.
-These files use the same deduction repeatedly, as a closure property, to iterate it through a fast-growing hierarchy.
-
-Let M(x) be the largest least witness of a bounded Σ₁ sentence with a T-proof of code at most x.
-Let F₀(x) = max(x, M(x)) + 1 and F_{j+1}(x) = F_j^{x+1}(x). If q(5) exists, then
-
-    F_{N₀}(N₀) + 2 < d₆₄ < q₁₃(17) < q₁₁(5) < q(5),   N₀ = 2^2^2^f_ε₀(2^2046).
-
-In the standard fast-growing hierarchy this gives **q(5) > f_ω(N₀)** (with ω[n] = n), which drops M and is much weaker.
-Informally the bound is about f_{PTO(T)+ω}(N₀), but no notation reaches PTO(T).
-
-Lean status: `q5_iterated_of` and `q5_fgh_of` build and use only `propext`, `Classical.choice` and `Quot.sound`.
-They hold for any reflection deduction of the size of Goucher's `bounded_reflection`.
-`Final.lean`, which plugs in `bounded_reflection` itself, needs the full repository build, and I have not run it.
