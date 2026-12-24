@@ -29,3 +29,4 @@ only if an axiom beyond ZFC holds:
   e.g. BB(87) > F_lim(BMS)(4^1032−1039), up from F_lim(BMS)(10^600)
 * **Stale wiki rows already beaten in the source repositories:** BB(20), BB(208)
 * **Rows improved through lower-symbol tables**, plus small +1-step bumps for the blank rows BB(9), BB(10), BB(22)
+* **Larger inputs for hzyhhzy's proposed multicolor rows:** BB(12,3), BB(13,3), BB(7,4), BB(8,4), BB(4,7), BB(4,8), BB(4,9), BB(3,10), raising the inputs from 10^24 to between 10^5693 and 10^49183

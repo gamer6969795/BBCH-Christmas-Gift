@@ -65,6 +65,30 @@ The headline FGH bound does not change.
 
 Still open: (5,9), (7,9) and (11,9).
 
+## 5. Larger inputs for the proposed multicolor rows (hzyhhzy multicolor-e0)
+
+The machines are unchanged; they are hzyhhzy's proposed updates in [multicolor-e0](https://github.com/hzyhhzy/busy-beaver-results/blob/444038aace8ad50e75fd4ed40e65d110322aedd8/multicolor-e0/README.md) (commit `444038a`).
+Each proof grows the tape width with  W_p(h) = 2p − 30 + ⌈30·(5/4)^⌊(h−2p)/6⌋⌉  ([growth §2.1](https://github.com/hzyhhzy/busy-beaver-results/blob/444038aace8ad50e75fd4ed40e65d110322aedd8/multicolor-e0/growth.zh-CN.md)),
+which needs only z = h − 2p ≥ 8. For Tri the formula is 3p + 63((7/6)^k − 1) with k = ⌊(h−3p)/9⌋. At the last amplification the authors
+voluntarily cap k at 512 (Tri: 420); the text itself says "末次将指数向下截到 512". Dropping that cap only at the final step
+gives a much wider tape. The simulation lemma (growth §2.2, h ≥ 32(t+2)(m+4)) then allows a far larger input t.
+[`scripts/forest_uncap.py`](scripts/forest_uncap.py) recomputes every chain with exact integers. It reproduces all of the authors'
+earlier k values (2, 3, 5, 10, 42; Tri 15, 64 / 16, 75) and changes only the last one.
+
+| Row | Machine | Proposed bound | New bound |
+|---|---|---|---|
+| BB(12,3) | Tri12x3 | f_{ω^ω^ω^ω^ω^ω^ω^(ω²+1)}(10^24) | same index, **(10^9023)** |
+| BB(13,3) | Tri13x3 | f_{ω^…^(ω+1)} (ten ω's)(10^24) | same index, **(10^49183)** |
+| BB(7,4) | Carry7x4 | f_{ω↑↑20}(10^24) | **f_{ω↑↑20}(10^5693)** |
+| BB(8,4) | Carry8x4 | f_{ω↑↑59}(10^24) | **f_{ω↑↑59}(10^5693)** |
+| BB(4,7) | Forest4x7 | f_{ω↑↑5}(10^24) | **f_{ω↑↑5}(10^5694)** |
+| BB(4,8) | Forest4x8 | f_{ω↑↑13}(10^24) | **f_{ω↑↑13}(10^5694)** |
+| BB(4,9) | Forest4x9 | f_{ω↑↑20}(10^24) | **f_{ω↑↑20}(10^5693)** |
+| BB(3,10) | Long3x10 | f_{ω↑↑23}(10^24) | **f_{ω↑↑23}(10^5693)** |
+
+t is taken 3 below the lemma limit, so t and t−1 both qualify (the authors use both). For Tri I took m as the tree size plus 3.
+These rest on the authors' unchecked proofs; only the final-step arithmetic is new.
+
 ## 5. Iterated lower bound for q(5)
 
 [`q5-iterated/`](q5-iterated/) adds Lean files to [apgoucher/q5_bounds](https://github.com/apgoucher/q5_bounds).
