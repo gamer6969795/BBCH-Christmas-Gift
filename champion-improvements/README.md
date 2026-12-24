@@ -64,3 +64,21 @@ The headline FGH bound does not change.
 | BB(22) | `1LB1RV_1RC0RC_1LD1RB_0RE1RF_0RG1LH_0LI0LJ_0RK1RL_1LE0LE_1LA0LM_0LN1LF_0LD0RO_0RO0RB_0LB1RP_0LG0LQ_1RR0RR_0LS1RM_1RT1LN_1LP1RO_1LQ1LU_0LG1RG_1LS0LS_1RZ1RV` |
 
 Still open: (5,9), (7,9) and (11,9).
+
+## 5. Iterated lower bound for q(5)
+
+[`q5-iterated/`](q5-iterated/) adds Lean files to [apgoucher/q5_bounds](https://github.com/apgoucher/q5_bounds).
+That repository proves q(5) > W_T(f_ε₀(2^2046)) by using one reflection deduction for T = ZFC + a proper class of 2-superhuge cardinals.
+These files use the same deduction repeatedly, as a closure property, to iterate it through a fast-growing hierarchy.
+
+Let M(x) be the largest least witness of a bounded Σ₁ sentence with a T-proof of code at most x.
+Let F₀(x) = max(x, M(x)) + 1 and F_{j+1}(x) = F_j^{x+1}(x). If q(5) exists, then
+
+    F_{N₀}(N₀) + 2 < d₆₄ < q₁₃(17) < q₁₁(5) < q(5),   N₀ = 2^2^2^f_ε₀(2^2046).
+
+In the standard fast-growing hierarchy this gives **q(5) > f_ω(N₀)** (with ω[n] = n), which drops M and is much weaker.
+Informally the bound is about f_{PTO(T)+ω}(N₀), but no notation reaches PTO(T).
+
+Lean status: `q5_iterated_of` and `q5_fgh_of` build and use only `propext`, `Classical.choice` and `Quot.sound`.
+They hold for any reflection deduction of the size of Goucher's `bounded_reflection`.
+`Final.lean`, which plugs in `bounded_reflection` itself, needs the full repository build, and I have not run it.
