@@ -1,14 +1,14 @@
-# BB(46) > q^(q^(q(5))(5))(5): BB(37) with a second nested counter
+# BB(41) > q^(q^(q(5))(5))(5): BB(37) with a second nested counter
 
 **Claim (conditional on q being total, e.g. ZFC + n-huge for all n, the same assumption as the
-wiki's BB(37) row).** The 46-state, 2-symbol machine [`bb46_nested_q.txt`](bb46_nested_q.txt) halts.
+wiki's BB(37) row).** The 41-state, 2-symbol machine [`bb41_nested_q.txt`](bb41_nested_q.txt) halts.
 Put Q = q(5), d₁ = 2^(Q−1) − 1, e₁ = q^(2^d₁ − 3)(5), d₂ = 2^(e₁−1) − 1 and e₂ = q^(2^d₂ − 3)(5).
 The machine halts on trial p = 2^e₂ − 2, with a spare run of length p − 1 still on the tape, so
 
-    BB(46) > 2^e₂ − 3 > e₂ > q^(e₁)(5) > q^(q^(Q)(5))(5) = q^(q^(q(5))(5))(5).
+    BB(41) > 2^e₂ − 3 > e₂ > q^(e₁)(5) > q^(q^(Q)(5))(5) = q^(q^(q(5))(5))(5).
 
 BB(37) reaches only e₁ > q^(q(5))(5). This machine iterates q from 5 more than BB(37)'s whole bound
-many times, and it uses 9 more states. Below BB(88) the wiki lists no conditional champion between
+many times, and it uses only 4 more states. Below BB(88) the wiki lists no conditional champion between
 BB(37) and BB(88), and the 34+n family gives only q^(1,048,573)(5) at 47 states.
 
 The machine was built by Claude from the BB(37) machine of hzyhhzy and GPT Astra.
@@ -62,18 +62,17 @@ The source of the seeded copy grows from b + 5 to b + 8, so the copier yields (b
 trim leaves active p = b + 3, counter₁ = 2, counter₂ = 2 and spare b + 2 = p − 1, with four zeros in
 every gap. The relation p' = p + 2 between trials is unchanged.
 
-New states 38–46: 38–40 write the three extra preparation ones on 0, and zero cells of the right
-copy on 1. 41–46 lay out the second `11` and return left. The trim ends through BB(37)'s own erase
-chain 22 → 23 → 26 → 5 → 6. The new trim no longer uses BB(37)'s arm for state 21 on 1, so state 21
-also takes over the last new state's job. The arms 22 on 0, 23 on 0 and the 0-arms of 41, 42 and 44
-are never used.
+New states 38–41 were found by a SAT search. The search encoded both new windows step by step, and
+may redefine only arms that nothing else uses: state 37 on 0, state 12 on 1, and the arms of
+BB(37)'s old trim that the new trim leaves unused (21 on 1, 22 on 0, 23 on 0). Four new states are
+the minimum it found. Every one of the machine's 82 arms is used.
 
 ## Verification
 
 * **Every arm accounted for.** BB(37)'s `check_interfaces` passes with the two new windows put in
   place of the old ones: the core evaluator, the sweep rules and the 11 local windows cover every
-  arm, apart from the dead arms listed above.
-* **Injected cases.** `verify46.py` (run it with hzyhhzy's BB(37) `verify.py` as the second
+  arm, with no unused arms.
+* **Injected cases.** `verify41.py` (run it with hzyhhzy's BB(37) `verify.py` as the second
   argument) checks 2,470 finite Laver squaring identities and 21 injected preparations. It also
   checks 30 increment cases with a further counter and spare behind, 30 odd-spare halts and 3
   final-square handoffs.
@@ -90,4 +89,4 @@ above.
 ## Extending further
 
 Each further counter adds `0^4 1^2` to the trim and three more preparation ones. A third counter
-would give q iterated q^(q^(q(5))(5))(5) times, at an estimated 55 states.
+would give q iterated q^(q^(q(5))(5))(5) times.

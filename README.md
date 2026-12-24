@@ -19,7 +19,7 @@ well-known open problems that are not Millennium Prize problems and are not alre
 [`conditional-champions/`](conditional-champions/) holds new conditional champions, which halt
 only if an axiom beyond ZFC holds:
 
-* **New BB(46) > q^(q^(q(5))(5))(5):** BB(37) Laver machine with a second nested counter (9 more states, one more tower of q-iterations)
+* **New BB(41) > q^(q^(q(5))(5))(5):** BB(37) Laver machine with a second nested counter (4 more states, one more tower of q-iterations)
 
 [`champion-improvements/`](champion-improvements/) holds improvements to rows of the
 [bbchallenge Champions page](https://wiki.bbchallenge.org/wiki/Champions):

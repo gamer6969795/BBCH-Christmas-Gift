@@ -1,5 +1,0 @@
-# BB(46) conditional champion: BB(37)'s Laver machine with a second nested counter
-# Halts (with runtime > q^(q^(q(5))(5))(5)) assuming: n-huge for all n (as BB(37)); built Dec 2026
-# Based on: hzyhhzy and GPT Astra's BB(37) (https://github.com/hzyhhzy/laver-table-results/tree/main/busy-beaver/critical-sequence-iterates/bb37)
-# Format: standard text format, start state A; '---' = halt (state 32 on 0, i.e. 'f' on 0) or an unused arm
-1RB0LV_1RU0LC_0Lb1LD_1LE1LD_1LE0LF_1LG1LF_1RH0LG_1RH0RI_1LJ1RI_0RM1RK_1LL0RK_0LE1Ro_1RO1RN_1LW1RO_0RL1RP_0LB1LQ_0LR0LQ_0RT1RS_0RS1RP_1RT1RP_1Re0LV_0LV0LW_0LX0LZ_1Rj1LY_1Rk1LV_1Ra0LE_0RP1Ra_0Lb0Lc_0Rd0Lc_0Rd1Ra_1RY0Rf_---1Rg_0Lh1Rf_0Li1Lh_1Lj1Li_1LX1Rj_1Rl1LA_1Rm0Rm_1Rn0Rn_1RM0Rp_---1Rl_---0Lq_0Lq1Lr_---1Ls_0Lt1LU_0Lr0Lt

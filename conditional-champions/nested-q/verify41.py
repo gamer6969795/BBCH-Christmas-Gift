@@ -1,4 +1,4 @@
-"""Checks for the 46-state nested machine (BB(37) + a second counter). Usage: python3 verify46.py bb46_transitions.txt PATH_TO_hzyhhzy_bb37_verify.py [trials]
+"""Checks for the 41-state nested machine (BB(37) + a second counter). Usage: python3 verify41.py bb41_transitions.txt PATH_TO_hzyhhzy_bb37_verify.py [trials]
 classes (Tape, laver, square, block) and replaces the preparation and blank-trial checks."""
 import sys, importlib.util
 spec = importlib.util.spec_from_file_location('v37', sys.argv[2]); v37 = importlib.util.module_from_spec(spec); spec.loader.exec_module(v37)
@@ -13,7 +13,7 @@ def read(p):
             if c != '---': T[int(s), bit] = (int(c[0]), 1 if c[1] == 'R' else -1, int(c[2:]))
     return T
 table = read(sys.argv[1])
-assert len({s for s, _ in table}) == 46
+assert len({s for s, _ in table}) == 41
 assert {e for e, i in table.items() if i[2] == 0} == {(32, 0)}
 
 def prep(tape, b):
