@@ -1,7 +1,0 @@
-# BB(35,3) conditional champion
-# Halts (with runtime > F_1(2)^3/4 > f_{ε_{Λ+1}}(6)) assuming: I2
-# Discovered by: maxilism, Dec 2026 (not independently verified)
-# Source: https://github.com/maxilism/busy-beaver-research/blob/c0396d03e473f79464be1397bb89949c06eae802/support/verification/laver-table-yarn-27-35-milestones/lty-35x3.tbl
-# Listed on: https://wiki.bbchallenge.org/wiki/Champions#Conditional_Champions
-# Format: standard text format, start state A; states past z are written [n] (0-based); '---' = halt/unused
-1RB1LA0LR_0RC1RB0RJ_2RD1RC1LM_2RE1LD2LD_1LF1RG2RE_0LD1LF2LF_0RH1RG1LP_1LI1RH2RJ_1LK1LI0LQ_0LL1LM2RJ_2LL2LK1LN_0Rh2LL0LI_1Rd2RG1RO_1LP1LN1LN_1LF1RO1LF_1LR2Li0Rf_---1LI2LS_0LT0LZ0LR_0RM1RM2LS_1RU2LT0LT_2RU1RV1RU_0LW1LX1LT_0RW1LA2LW_2RY2LX0LX_2RY2RV1RY_0Ra2LZ1LZ_2Lb1Ra0Rc_2Rb0RP2Rc_2Ld2Le2Ld_2LJ0Rg2LK_0Rg2Rb0Le_2Rf1Rf0RE_1Rg1Lc2Rc_0RW1Ra0Rh_0LA1Li2Li

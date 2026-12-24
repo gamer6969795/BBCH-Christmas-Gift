@@ -1,7 +1,0 @@
-# BB(26) conditional champion
-# Halts (with runtime > q_17(5) > q(q(q(16)))) assuming: 7-huge
-# Discovered by: hzyhhzy and GPT Astra, Dec 2026 (not independently verified)
-# Source: https://github.com/hzyhhzy/laver-table-results/blob/main/busy-beaver/row17-26x2/transitions.txt
-# Listed on: https://wiki.bbchallenge.org/wiki/Champions#Conditional_Champions
-# Format: standard text format, start state A; states past z are written [n] (0-based); '---' = halt/unused
-1RC0RJ_0LB0LH_1RX1RU_1RA1RD_0LG1LE_1LL1LF_1RS1LG_0RT0LH_1LI0LE_0RV0LF_0LB1LP_0RN1RO_0LI0LK_1RJ1RN_1RJ0RO_1LI1LP_0LM0LO_0RT1RD_0RW1RS_0RT0RR_1LM0RU_---1LQ_1LC1RW_1RG1RY_1LU1RZ_1LE1LV

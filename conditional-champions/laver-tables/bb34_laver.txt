@@ -1,7 +1,0 @@
-# BB(34) conditional champion
-# Halts (with runtime > q^125(5)) assuming: 128-huge
-# Discovered by: hzyhhzy and GPT Astra, Dec 2026 (not independently verified)
-# Source: https://github.com/hzyhhzy/laver-table-results/blob/main/busy-beaver/critical-sequence-iterates/bb34/transitions.txt
-# Listed on: https://wiki.bbchallenge.org/wiki/Champions#Conditional_Champions
-# Format: standard text format, start state A; states past z are written [n] (0-based); '---' = halt/unused
-1RB0LH_1RC0Lh_0RD1RE_1LB---_0RF0RF_0RG1Ra_1RH0RB_1RI0LN_0RJ1RS_1RK0RK_1LL0RE_0LM0LL_1RZ1LH_1LN0LO_1LP1LO_1RQ0LP_1RQ0RR_1LI1RR_1LT0RS_1Rf0LU_0LW1LV_1LN1LV_0LW0LX_0RY0LX_0RY1RZ_0Ra1RZ_0LT1Lb_0Lc0Lb_0Re1Rd_0Rd1Ra_1Re1Ra_1Rg1LH_0LA0RD_0Lh0LH

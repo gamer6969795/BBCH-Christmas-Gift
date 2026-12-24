@@ -1,7 +1,0 @@
-# BB(37) conditional champion
-# Halts (with runtime > q^(2^(2^(q(5)-1)-1)-3)(5) > q^(q(5))(5)) assuming: n-huge (all n)
-# Discovered by: hzyhhzy and GPT Astra, Dec 2026 (not independently verified)
-# Source: https://github.com/hzyhhzy/laver-table-results/blob/main/busy-beaver/critical-sequence-iterates/bb37/transitions.txt
-# Listed on: https://wiki.bbchallenge.org/wiki/Champions#Conditional_Champions
-# Format: standard text format, start state A; states past z are written [n] (0-based); '---' = halt/unused
-1RB0LV_1RU0LC_0Lb1LD_1LE1LD_1LE0LF_1LG1LF_1RH0LG_1RH0RI_1LJ1RI_0RM1RK_1LL0RK_0LE1RU_1RO1RN_1LW1RO_0RL1RP_0LB1LQ_0LR0LQ_0RT1RS_0RS1RP_1RT1RP_1Re0RA_0LV0LW_0LX0LZ_1Rj1LY_1Rk1LV_1Ra0LE_0RP1Ra_0Lb0Lc_0Rd0Lc_0Rd1Ra_1RY0Rf_---1Rg_0Lh1Rf_0Li1Lh_1Lj1Li_1LX1Rj_1RM1LA
